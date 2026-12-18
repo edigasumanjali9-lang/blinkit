@@ -5333,6 +5333,13 @@ Mumbai ALL W1-2: 80.84 W7-8: 66.67 | OUTSIDE W1-2: 87.7 W7-8: 77.51
 
 
 
+### C6 — worst cluster in each city
+| city | cluster_name | orders | compliance_pct |
+| --- | --- | --- | --- |
+| Bengaluru | Whitefield-Marathahalli | 646 | 67.2 |
+| Mumbai | Andheri-Bandra West | 752 | 52.5 |
+
+
 
 
 
