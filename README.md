@@ -5373,5 +5373,12 @@ Mumbai ALL W1-2: 80.84 W7-8: 66.67 | OUTSIDE W1-2: 87.7 W7-8: 77.51
 | --- |
 | 1155 |
 
+### C9 — where the late orders are
+| cluster_name | day_part | late_orders | late_order_value_inr |
+| --- | --- | --- | --- |
+| Andheri-Bandra West | Evening | 267 | 100062 |
+| Whitefield-Marathahalli | Morning | 115 | 39178 |
+| Koramangala-HSR | Afternoon | 86 | 28377 |
+
 
 
