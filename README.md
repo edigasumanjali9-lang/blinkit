@@ -5340,6 +5340,12 @@ Mumbai ALL W1-2: 80.84 W7-8: 66.67 | OUTSIDE W1-2: 87.7 W7-8: 77.51
 | Mumbai | Andheri-Bandra West | 752 | 52.5 |
 
 
+### C7 — stores far below the network
+| store_id | store_name | orders | compliance_pct |
+| --- | --- | --- | --- |
+| 1 | Andheri West DS-1 | 339 | 52.2 |
+| 2 | Bandra West DS-2 | 413 | 52.8 |
+
 
 
 
