@@ -5347,6 +5347,27 @@ Mumbai ALL W1-2: 80.84 W7-8: 66.67 | OUTSIDE W1-2: 87.7 W7-8: 77.51
 | 2 | Bandra West DS-2 | 413 | 52.8 |
 
 
+### C8 — weekly trend
+| city | order_week | orders | compliance_pct |
+| --- | --- | --- | --- |
+| Bengaluru | 1 | 273 | 85.0 |
+| Bengaluru | 2 | 289 | 84.8 |
+| Bengaluru | 3 | 296 | 83.1 |
+| Bengaluru | 4 | 302 | 78.5 |
+| Bengaluru | 5 | 339 | 80.2 |
+| Bengaluru | 6 | 347 | 77.2 |
+| Bengaluru | 7 | 343 | 72.6 |
+| Bengaluru | 8 | 355 | 72.7 |
+| Mumbai | 1 | 287 | 83.6 |
+| Mumbai | 2 | 287 | 78.0 |
+| Mumbai | 3 | 297 | 75.8 |
+| Mumbai | 4 | 308 | 75.6 |
+| Mumbai | 5 | 288 | 74.7 |
+| Mumbai | 6 | 297 | 74.7 |
+| Mumbai | 7 | 317 | 62.8 |
+| Mumbai | 8 | 322 | 70.5 |
+
+
 
 
 
