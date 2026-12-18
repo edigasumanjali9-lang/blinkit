@@ -5313,6 +5313,17 @@ Mumbai ALL W1-2: 80.84 W7-8: 66.67 | OUTSIDE W1-2: 87.7 W7-8: 77.51
 | South Mumbai | Mumbai | 615 | 92.0 | 8.27 |
 
 
+### C4 — by category
+| category_name | orders | compliance_pct | avg_delivery_minutes |
+| --- | --- | --- | --- |
+| Fresh Produce | 1158 | 73.1 | 9.41 |
+| Staples and Grains | 779 | 76.0 | 9.31 |
+| Home and Cleaning | 552 | 77.0 | 9.36 |
+| Dairy and Eggs | 923 | 77.4 | 9.24 |
+| Snacks and Beverages | 1012 | 78.3 | 9.11 |
+| Personal Care | 523 | 80.7 | 9.10 |
+
+
 
 
 
