@@ -5368,7 +5368,10 @@ Mumbai ALL W1-2: 80.84 W7-8: 66.67 | OUTSIDE W1-2: 87.7 W7-8: 77.51
 | Mumbai | 8 | 322 | 70.5 |
 
 
-
+### C9b — total late orders
+| total_late_orders |
+| --- |
+| 1155 |
 
 
 
