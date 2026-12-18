@@ -5380,5 +5380,15 @@ Mumbai ALL W1-2: 80.84 W7-8: 66.67 | OUTSIDE W1-2: 87.7 W7-8: 77.51
 | Whitefield-Marathahalli | Morning | 115 | 39178 |
 | Koramangala-HSR | Afternoon | 86 | 28377 |
 
+C10(a) — column selectivity
+| column_name | distinct_values | total_rows | selectivity |
+|---|---|---|---|
+| order_id | 4947 | 4947 | 1.0000 |
+| store_id | 16 | 4947 | 0.0032 |
+| category_id | 6 | 4947 | 0.0012 |
+| order_hour | 18 | 4947 | 0.0036 |
+| day_part | 4 | 4947 | 0.0008 |
+Among store_id, category_id, order_hour, and day_part, day_part has the lowest selectivity at 0.0008 as a stand-alone index. A low-selectivity column makes a poor stand-alone index because each distinct value matches a large fraction of the table, so the index filters out few rows and still requires scanning many matching records. Both store_id (0.0032) and order_hour (0.0036) also have low selectivity on their own, so the composite index in (b) is justified by the pair's combined use in filters rather than by either column alone.
+
 
 
