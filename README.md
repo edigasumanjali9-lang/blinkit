@@ -5324,6 +5324,13 @@ Mumbai ALL W1-2: 80.84 W7-8: 66.67 | OUTSIDE W1-2: 87.7 W7-8: 77.51
 | Personal Care | 523 | 80.7 | 9.10 |
 
 
+### C5 — the three bottleneck patterns
+| cluster_name | day_part | orders | compliance_pct | rnk |
+| --- | --- | --- | --- | --- |
+| Andheri-Bandra West | Evening | 294 | 9.2 | 1 |
+| Whitefield-Marathahalli | Morning | 151 | 23.8 | 2 |
+| Koramangala-HSR | Afternoon | 214 | 59.8 | 3 |
+
 
 
 
