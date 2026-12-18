@@ -5391,4 +5391,11 @@ C10(a) — column selectivity
 Among store_id, category_id, order_hour, and day_part, day_part has the lowest selectivity at 0.0008 as a stand-alone index. A low-selectivity column makes a poor stand-alone index because each distinct value matches a large fraction of the table, so the index filters out few rows and still requires scanning many matching records. Both store_id (0.0032) and order_hour (0.0036) also have low selectivity on their own, so the composite index in (b) is justified by the pair's combined use in filters rather than by either column alone.
 
 
+### C10(b) — composite index on orders
+| Key_name | Seq_in_index | Column_name |
+| --- | --- | --- |
+| idx_orders_store_hour | 1 | store_id |
+| idx_orders_store_hour | 2 | order_hour |
+
+
 
