@@ -5122,5 +5122,146 @@ DELETE FROM orders
 WHERE store_id = 16 AND order_week = 8;
 
 
+######  PART -B  ######
+
+PS C:\Users\shara\OneDrive\Desktop>  & 'C:\Users\shara\AppData\Local\Python\pythoncore-3.15-64\python.exe' 'c:\Users\shara\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\launcher' '49320' '--' 'c:\Users\shara\OneDrive\Desktop\analysis .py' 
+=== Task 1 ===
+6 -> Morning
+10 -> Morning
+11 -> Afternoon
+15 -> Afternoon
+16 -> Evening
+20 -> Evening
+21 -> Late night
+23 -> Late night
+Mismatches: 0
+
+=== Task 2 ===
+Total orders: 4947
+Zero-order store: 17 Thane East Pilot DS-17
+
+=== Task 3 ===
+All orders: (4947, 76.65, 9.26, -0.0, 9)
+Flag disagreements: 0
+
+=== Task 4 ===
+
+--- By Hour ---
+6 -> (61, 77.05, 8.95, -0.0, 9)
+7 -> (116, 86.21, 8.84, -0.0, 10)
+8 -> (291, 76.98, 9.27, -0.0, 9)
+9 -> (391, 73.91, 9.32, 0.0, 9)
+10 -> (222, 76.58, 9.35, 0.0, 9)
+11 -> (239, 80.33, 9.03, 0.0, 9)
+12 -> (320, 79.69, 9.09, 0.0, 8)
+13 -> (363, 77.69, 9.08, 0.0, 9)
+14 -> (226, 84.07, 9.05, 0.0, 9)
+15 -> (190, 81.58, 9.14, 0.0, 9)
+16 -> (255, 75.29, 9.45, -0.0, 10)
+17 -> (273, 74.73, 9.49, -0.0, 8)
+18 -> (428, 72.9, 9.41, 0.0, 9)
+19 -> (559, 73.17, 9.43, -0.0, 9)
+20 -> (446, 74.66, 9.39, -0.0, 8)
+21 -> (306, 75.82, 9.23, 0.0, 9)
+22 -> (170, 82.94, 8.99, -0.0, 9)
+23 -> (91, 71.43, 9.3, -0.0, 9)
+
+--- By Cluster ---
+Andheri-Bandra West -> (752, 52.53, 10.63, 0.0, 10)
+Electronic City-Bannerghatta -> (439, 79.95, 9.21, -0.0, 9)
+Indiranagar-CBD -> (686, 89.94, 8.46, 0.0, 9)
+Koramangala-HSR -> (773, 78.27, 9.13, -0.0, 8)
+Navi Mumbai -> (589, 82.85, 9.01, -0.0, 9)
+South Mumbai -> (615, 92.03, 8.27, 0.0, 8)
+Thane-Mulund -> (447, 75.17, 9.32, -0.0, 9)
+Whitefield-Marathahalli -> (646, 67.18, 9.85, 0.0, 9)
+
+--- By Category ---
+Dairy and Eggs -> (923, 77.36, 9.24, -0.0, 9)
+Fresh Produce -> (1158, 73.14, 9.41, 0.0, 9)
+Home and Cleaning -> (552, 76.99, 9.36, 0.0, 9)
+Personal Care -> (523, 80.69, 9.1, -0.0, 9)
+Snacks and Beverages -> (1012, 78.26, 9.11, -0.0, 9)
+Staples and Grains -> (779, 75.99, 9.31, -0.0, 9)
+
+--- By Day Part ---
+Morning -> (1081, 76.78, 9.24, 0.0, 9)
+Afternoon -> (1338, 80.27, 9.08, 0.0, 9)
+Evening -> (1961, 73.94, 9.43, -0.0, 9)
+Late night -> (567, 77.25, 9.17, 0.0, 9)
+
+=== Task 5 & 6 ===
+('Andheri-Bandra West', 'Morning') -> (166, 78.92, 9.0, 0.0, 9)
+('Andheri-Bandra West', 'Afternoon') -> (205, 81.95, 9.12, -0.0, 10)
+('Andheri-Bandra West', 'Evening') -> (294, 9.18, 13.04, 0.0, 13)
+('Andheri-Bandra West', 'Late night') -> (87, 79.31, 9.14, 0.0, 9)
+('Electronic City-Bannerghatta', 'Morning') -> (79, 82.28, 9.22, 0.0, 10)
+('Electronic City-Bannerghatta', 'Afternoon') -> (125, 76.0, 9.34, 0.0, 9)
+('Electronic City-Bannerghatta', 'Evening') -> (181, 81.77, 9.1, 0.0, 9)
+('Electronic City-Bannerghatta', 'Late night') -> (54, 79.63, 9.24, 0.0, 9)
+('Indiranagar-CBD', 'Morning') -> (156, 92.31, 8.29, -0.0, 8)
+('Indiranagar-CBD', 'Afternoon') -> (177, 90.96, 8.55, -0.0, 9)
+('Indiranagar-CBD', 'Evening') -> (271, 89.67, 8.45, 0.0, 8)
+('Indiranagar-CBD', 'Late night') -> (82, 84.15, 8.61, 0.0, 8)
+('Koramangala-HSR', 'Morning') -> (172, 88.37, 8.79, 0.0, 9)
+('Koramangala-HSR', 'Afternoon') -> (214, 59.81, 9.99, -0.0, 8)
+('Koramangala-HSR', 'Evening') -> (293, 83.62, 8.78, -0.0, 8)
+('Koramangala-HSR', 'Late night') -> (94, 85.11, 8.94, 0.0, 8)
+('Navi Mumbai', 'Morning') -> (122, 84.43, 9.07, 0.0, 9)
+('Navi Mumbai', 'Afternoon') -> (158, 80.38, 9.17, -0.0, 8)
+('Navi Mumbai', 'Evening') -> (238, 82.77, 8.96, -0.0, 9)
+('Navi Mumbai', 'Late night') -> (71, 85.92, 8.72, -0.0, 9)
+('South Mumbai', 'Morning') -> (125, 88.8, 8.46, -0.0, 9)
+('South Mumbai', 'Afternoon') -> (174, 94.83, 8.1, 0.0, 8)
+('South Mumbai', 'Evening') -> (260, 91.92, 8.26, 0.0, 8)
+('South Mumbai', 'Late night') -> (56, 91.07, 8.45, 0.0, 9)
+('Thane-Mulund', 'Morning') -> (110, 80.0, 9.11, -0.0, 9)
+('Thane-Mulund', 'Afternoon') -> (111, 82.88, 8.98, 0.0, 9)
+('Thane-Mulund', 'Evening') -> (177, 85.31, 8.9, -0.0, 9)
+('Thane-Mulund', 'Late night') -> (49, 10.2, 12.08, 0.0, 11)
+('Whitefield-Marathahalli', 'Morning') -> (151, 23.84, 11.9, 0.0, 12)
+('Whitefield-Marathahalli', 'Afternoon') -> (174, 79.31, 9.22, 0.0, 9)
+('Whitefield-Marathahalli', 'Evening') -> (247, 80.97, 9.26, -0.0, 10)
+('Whitefield-Marathahalli', 'Late night') -> (74, 81.08, 9.09, -0.0, 9)
+
+Bottom 3 (>=100 orders):
+1 ('Andheri-Bandra West', 'Evening') compliance: 9.18 late: 267
+2 ('Whitefield-Marathahalli', 'Morning') compliance: 23.84 late: 115
+3 ('Koramangala-HSR', 'Afternoon') compliance: 59.81 late: 86
+
+=== Task 7 ===
+Overall pick/ride: 3.86 5.4
+('Andheri-Bandra West', 'Evening') pick: 7.59 ride: 5.45
+  Dairy and Eggs -> (46, 6.52, 13.15, -0.0, 13)
+  Fresh Produce -> (71, 9.86, 13.03, -0.0, 11)
+  Home and Cleaning -> (36, 13.89, 13.31, 0.0, 14)
+  Personal Care -> (36, 11.11, 12.81, 0.0, 14)
+  Snacks and Beverages -> (61, 6.56, 12.92, 0.0, 12)
+  Staples and Grains -> (44, 9.09, 13.09, -0.0, 13)
+('Whitefield-Marathahalli', 'Morning') pick: 3.58 ride: 8.32
+  Dairy and Eggs -> (34, 20.59, 12.18, 0.0, 12)
+  Fresh Produce -> (37, 29.73, 11.49, 0.0, 12)
+  Snacks and Beverages -> (34, 20.59, 12.24, 0.0, 11)
+('Koramangala-HSR', 'Afternoon') pick: 4.83 ride: 5.16
+  Dairy and Eggs -> (32, 90.62, 8.69, 0.0, 8)
+  Fresh Produce -> (71, 8.45, 12.66, -0.0, 13)
+  Home and Cleaning -> (25, 76.0, 8.92, 0.0, 8)
+  Personal Care -> (20, 95.0, 7.8, 0.0, 7)
+  Snacks and Beverages -> (42, 88.1, 8.52, 0.0, 8)
+  Staples and Grains -> (24, 75.0, 9.29, 0.0, 8)
+
+=== Task 8 ===
+Bengaluru ALL W1-2: 84.88 W7-8: 72.64 | OUTSIDE W1-2: 89.05 W7-8: 77.97
+Mumbai ALL W1-2: 80.84 W7-8: 66.67 | OUTSIDE W1-2: 87.7 W7-8: 77.51
+
+### Task 6 — Reconciliation Table
+
+| cell | orders (Python) | orders (SQL) | compliance % (Python) | compliance % (SQL) | late orders (Python) | late orders (SQL) | match (yes/no) |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| ('Andheri-Bandra West', 'Evening') | 294 | | 9.18 | | | | |
+| ('Whitefield-Marathahalli', 'Morning') | 151 | | 23.84 | | | | |
+| ('Koramangala-HSR', 'Afternoon') | 214 | | 59.81 | | 86 | | |
+
+
 
 
