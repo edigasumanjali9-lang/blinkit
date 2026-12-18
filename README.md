@@ -5264,6 +5264,59 @@ Mumbai ALL W1-2: 80.84 W7-8: 66.67 | OUTSIDE W1-2: 87.7 W7-8: 77.51
 
 
 
+######  PART-C  ######
+
+## Part C — Diagnostic queries in SQL
+
+### C1 — by city
+| city | orders | compliance_pct | avg_delivery_minutes |
+| --- | --- | --- | --- |
+| Mumbai | 2403 | 74.3 | 9.39 |
+| Bengaluru | 2544 | 78.9 | 9.15 |
+[span_0](start_span)[span_0](end_span)[span_1](start_span)[span_1](end_span)
+
+
+### C2 — by hour
+| order_hour | orders | compliance_pct | avg_delivery_minutes |
+| --- | --- | --- | --- |
+| 6 | 61 | 77.0 | 8.95 |
+| 7 | 116 | 86.2 | 8.84 |
+| 8 | 291 | 77.0 | 9.27 |
+| 9 | 391 | 73.9 | 9.32 |
+| 10 | 222 | 76.6 | 9.35 |
+| 11 | 239 | 80.3 | 9.03 |
+| 12 | 320 | 79.7 | 9.09 |
+| 13 | 363 | 77.7 | 9.08 |
+| 14 | 226 | 84.1 | 9.05 |
+| 15 | 190 | 81.6 | 9.14 |
+| 16 | 255 | 75.3 | 9.45 |
+| 17 | 273 | 74.7 | 9.49 |
+| 18 | 428 | 72.9 | 9.41 |
+| 19 | 559 | 73.2 | 9.43 |
+| 20 | 446 | 74.7 | 9.39 |
+| 21 | 306 | 75.8 | 9.23 |
+| 22 | 170 | 82.9 | 8.99 |
+| 23 | 91 | 71.4 | 9.30 
+
+
+
+### C3 — by cluster
+| cluster_name | city | orders | compliance_pct | avg_delivery_minutes |
+| --- | --- | --- | --- | --- |
+| Andheri-Bandra West | Mumbai | 752 | 52.5 | 10.63 |
+| Whitefield-Marathahalli | Bengaluru | 646 | 67.2 | 9.85 |
+| Thane-Mulund | Mumbai | 447 | 75.2 | 9.32 |
+| Koramangala-HSR | Bengaluru | 773 | 78.3 | 9.13 |
+| Electronic City-Bannerghatta | Bengaluru | 439 | 80.0 | 9.21 |
+| Navi Mumbai | Mumbai | 589 | 82.9 | 9.01 |
+| Indiranagar-CBD | Bengaluru | 686 | 89.9 | 8.46 |
+| South Mumbai | Mumbai | 615 | 92.0 | 8.27 |
+
+
+
+
+
+
 
 
 
