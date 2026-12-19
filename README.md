@@ -5415,3 +5415,22 @@ The composite index idx_orders_store_hour is created on (store_id, order_hour). 
    - *Efficient:* No.
    - *Why:* order_hour is the second column in the index. Without filtering on the leftmost column (store_id), MySQL cannot use the left-to-right prefix and falls back to scanning the table (type: ALL, key: NULL).
 
+
+
+  # PART-D    
+
+ ## D1-Diagnosis
+
+#### H2
+- *Hypothesis:* "Fresh Produce orders are slow in every cluster, not in one place only."
+- *Test:* -- D1-H2
+- *Numbers:*
+
+| order_group | orders | compliance_pct |
+| --- | --- | --- |
+| All other orders | 3860 | 76.5 |
+| Fresh Produce (outside Koramangala-HSR Afternoon) | 1087 | 77.4 |
+
+- *Verdict:* Rejected
+- *Interpretation:* Outside the Koramangala-HSR Afternoon cell, Fresh Produce orders actually have a slightly higher compliance rate (77.4%) than all other orders (76.5%), meaning Fresh Produce is not slow across every cluster.
+
