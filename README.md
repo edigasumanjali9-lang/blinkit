@@ -5399,3 +5399,19 @@ Among store_id, category_id, order_hour, and day_part, day_part has the lowest s
 
 
 
+### C10(c) — Index Efficiency Analysis
+
+The composite index idx_orders_store_hour is created on (store_id, order_hour). Because MySQL uses a *left-to-right* prefix rule for composite indexes:
+
+1. *SELECT * FROM orders WHERE store_id = 5;*
+   - *Efficient:* Yes.
+   - *Why:* store_id is the leftmost (first) column in idx_orders_store_hour, so MySQL can efficiently use the index prefix to filter rows.
+
+2. *SELECT * FROM orders WHERE store_id = 5 AND order_hour = 19;*
+   - *Efficient:* Yes.
+   - *Why:* Both store_id and order_hour are provided in the exact left-to-right order of the index, allowing MySQL to narrow down the matching rows directly using both columns.
+
+3. *SELECT * FROM orders WHERE order_hour = 19;*
+   - *Efficient:* No.
+   - *Why:* order_hour is the second column in the index. Without filtering on the leftmost column (store_id), MySQL cannot use the left-to-right prefix and falls back to scanning the table (type: ALL, key: NULL).
+
