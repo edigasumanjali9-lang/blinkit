@@ -5421,16 +5421,48 @@ The composite index idx_orders_store_hour is created on (store_id, order_hour). 
 
  ## D1-Diagnosis
 
+### D1.1 — Bottleneck Pattern Table
+
+| rank | cluster | city | day part | orders | compliance % | late orders | share of all late orders (%) | slow stage | category-driven |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | Andheri-Bandra West | Mumbai | Evening | 294 | 9.2 | 267 | 23.1 | Picking (+3.73 min) | No (all categories 6.5%–13.9%) |
+| 2 | Whitefield-Marathahalli | Bengaluru | Morning | 151 | 23.8 | 115 | 10.0 | Riding (+2.92 min) | No (all categories 20.6%–29.7%) |
+| 3 | Koramangala-HSR | Bengaluru | Afternoon | 214 | 59.8 | 86 | 7.4 | Picking (+0.97 min) | Yes — Fresh Produce only (8.45%) |
+
+### D1.2 — Hypothesis Tests
+
+#### H1
+- Hypothesis: "All three bottleneck cells are slow at the same stage (either all picking or all riding)."
+- Test: Part B Task 7 (comparing each cell's average pick and ride time against overall averages: pick 3.86 min, ride 5.40 min).
+- Numbers:
+  - Andheri-Bandra West (Evening): pick 7.59 min (*+3.73 min* excess), ride 5.45 min (+0.05 min)
+  - Whitefield-Marathahalli (Morning): pick 3.58 min (-0.28 min), ride 8.32 min (*+2.92 min* excess)
+  - Koramangala-HSR (Afternoon): pick 4.83 min (*+0.97 min* excess), ride 5.16 min (-0.24 min)
+- Verdict: Rejected
+- Interpretation: The bottleneck cells do not share a single slow stage. Two cells (Andheri-Bandra West Evening and Koramangala-HSR Afternoon) are delayed in **picking**, while Whitefield-Marathahalli Morning is delayed in **riding**.
+
 #### H2
-- *Hypothesis:* "Fresh Produce orders are slow in every cluster, not in one place only."
-- *Test:* -- D1-H2
-- *Numbers:*
+- Hypothesis: "Fresh Produce orders are slow in every cluster, not in one place only."
+- Test: -- D1-H2
+- Numbers:
 
 | order_group | orders | compliance_pct |
 | --- | --- | --- |
 | All other orders | 3860 | 76.5 |
 | Fresh Produce (outside Koramangala-HSR Afternoon) | 1087 | 77.4 |
 
-- *Verdict:* Rejected
-- *Interpretation:* Outside the Koramangala-HSR Afternoon cell, Fresh Produce orders actually have a slightly higher compliance rate (77.4%) than all other orders (76.5%), meaning Fresh Produce is not slow across every cluster.
+- Verdict: Rejected
+- Interpretation: Outside the Koramangala-HSR Afternoon cell, Fresh Produce orders actually have a slightly higher compliance rate (77.4%) than all other orders (76.5%), meaning Fresh Produce is not slow across every cluster.
+
+#### H3
+- Hypothesis: "The weekly compliance drop in Bengaluru and Mumbai is caused only by the three bottleneck cells."
+- Test: Part B Task 8 (comparing Weeks 1–2 vs Weeks 7–8 compliance for all orders vs outside the bottleneck cells).
+- Numbers:
+  - *Bengaluru (All):* 84.88% → 72.64% (*−12.24 pp* fall)
+  - *Bengaluru (Outside bottlenecks):* 89.05% → 77.97% (*−11.08 pp* fall)
+  - *Mumbai (All):* 80.84% → 66.67% (*−14.17 pp* fall)
+  - *Mumbai (Outside bottlenecks):* 87.70% → 77.51% (*−10.19 pp* fall)
+- Verdict: Rejected
+- Interpretation: Even after removing the three bottleneck cells, compliance still fell sharply across both cities (*−11.08 pp* in Bengaluru and *−10.19 pp* in Mumbai). Therefore, the weekly decline is a broader network-wide trend, not solely caused by the three bottleneck cells.
+
 
