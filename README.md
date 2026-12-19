@@ -5466,3 +5466,144 @@ The composite index idx_orders_store_hour is created on (store_id, order_hour). 
 - Interpretation: Even after removing the three bottleneck cells, compliance still fell sharply across both cities (*−11.08 pp* in Bengaluru and *−10.19 pp* in Mumbai). Therefore, the weekly decline is a broader network-wide trend, not solely caused by the three bottleneck cells.
 
 
+## D2 — Ops-review dashboard specification
+
+*Dashboard Name:* Regional Ops Review
+
+### Sheet 1: Weekly compliance by city
+- *Chart Type:* Line chart
+- *Query / Data Source:* C8
+- *Fields & Roles:*
+  - order_week — Dimension (Horizontal axis)
+  - compliance_pct — Measure (Vertical axis)
+  - city — Dimension (Colour — one line per city)
+- *Data Table:*
+
+| city | order_week | orders | compliance_pct |
+| --- | --- | --- | --- |
+| Bengaluru | 1 | 273 | 85.0 |
+| Bengaluru | 2 | 289 | 84.8 |
+| Bengaluru | 3 | 296 | 83.1 |
+| Bengaluru | 4 | 302 | 78.5 |
+| Bengaluru | 5 | 339 | 80.2 |
+| Bengaluru | 6 | 347 | 77.2 |
+| Bengaluru | 7 | 343 | 72.6 |
+| Bengaluru | 8 | 355 | 72.7 |
+| Mumbai | 1 | 287 | 83.6 |
+| Mumbai | 2 | 287 | 78.0 |
+| Mumbai | 3 | 297 | 75.8 |
+| Mumbai | 4 | 308 | 75.6 |
+| Mumbai | 5 | 288 | 74.7 |
+| Mumbai | 6 | 297 | 74.7 |
+| Mumbai | 7 | 317 | 62.8 |
+| Mumbai | 8 | 322 | 70.5 |
+
+- *Ops Director Conclusion:* Delivery compliance trends downward over the eight-week period in both Bengaluru and Mumbai, with Mumbai consistently trailing Bengaluru and experiencing a sharp dip in Week 7.
+
+### Sheet 2: Compliance by hour
+- *Chart Type:* Bar chart
+- *Query / Data Source:* C2
+- *Fields & Roles:*
+  - order_hour — Dimension (Horizontal axis)
+  - compliance_pct — Measure (Vertical axis)
+- *Data Table:*
+
+| order_hour | orders | compliance_pct | avg_delivery_minutes |
+| --- | --- | --- | --- |
+| 6 | 61 | 77.0 | 8.95 |
+| 7 | 116 | 86.2 | 8.84 |
+| 8 | 291 | 77.0 | 9.27 |
+| 9 | 391 | 73.9 | 9.32 |
+| 10 | 222 | 76.6 | 9.35 |
+| 11 | 239 | 80.3 | 9.03 |
+| 12 | 320 | 79.7 | 9.09 |
+| 13 | 363 | 77.7 | 9.08 |
+| 14 | 226 | 84.1 | 9.05 |
+| 15 | 190 | 81.6 | 9.14 |
+| 16 | 255 | 75.3 | 9.45 |
+| 17 | 273 | 74.7 | 9.49 |
+| 18 | 428 | 72.9 | 9.41 |
+| 19 | 559 | 73.2 | 9.43 |
+| 20 | 446 | 74.7 | 9.39 |
+| 21 | 306 | 75.8 | 9.23 |
+| 22 | 170 | 82.9 | 8.99 |
+| 23 | 91 | 71.4 | 9.30 |
+
+- *Ops Director Conclusion:* Compliance peaks in early morning (hour 7 at 86.2%) and mid-afternoon (hour 14 at 84.1%), while dropping into the low-to-mid 70% range during morning rush (hour 9) and evening peak hours (hours 18–20) as order volume rises.
+
+### Sheet 3: Cluster by day-part heat map
+- *Chart Type:* Heat map
+- *Query / Data Source:* Part B Task 5 (all 32 cluster × day-part cells)
+- *Fields & Roles:*
+  - cluster_name — Dimension (Rows)
+  - day_part — Dimension (Columns)
+  - compliance_pct — Measure (Colour intensity)
+  - orders — Measure (Cell label; cells with < 100 orders marked as [<100 orders])
+- *Data Table:*
+
+| cluster_name | day_part | orders | compliance_pct | sample_size_flag |
+| --- | --- | --- | --- | --- |
+| Andheri-Bandra West | Morning | 166 | 78.92 | OK (>=100) |
+| Andheri-Bandra West | Afternoon | 205 | 81.95 | OK (>=100) |
+| Andheri-Bandra West | Evening | 294 | 9.18 | OK (>=100) |
+| Andheri-Bandra West | Late night | 87 | 79.31 | < 100 orders |
+| Electronic City-Bannerghatta | Morning | 79 | 82.28 | < 100 orders |
+| Electronic City-Bannerghatta | Afternoon | 125 | 76.00 | OK (>=100) |
+| Electronic City-Bannerghatta | Evening | 181 | 81.77 | OK (>=100) |
+| Electronic City-Bannerghatta | Late night | 54 | 79.63 | < 100 orders |
+| Indiranagar-CBD | Morning | 156 | 92.31 | OK (>=100) |
+| Indiranagar-CBD | Afternoon | 177 | 90.96 | OK (>=100) |
+| Indiranagar-CBD | Evening | 271 | 89.67 | OK (>=100) |
+| Indiranagar-CBD | Late night | 82 | 84.15 | < 100 orders |
+| Koramangala-HSR | Morning | 172 | 88.37 | OK (>=100) |
+| Koramangala-HSR | Afternoon | 214 | 59.81 | OK (>=100) |
+| Koramangala-HSR | Evening | 293 | 83.62 | OK (>=100) |
+| Koramangala-HSR | Late night | 94 | 85.11 | < 100 orders |
+| Navi Mumbai | Morning | 122 | 84.43 | OK (>=100) |
+| Navi Mumbai | Afternoon | 158 | 80.38 | OK (>=100) |
+| Navi Mumbai | Evening | 238 | 82.77 | OK (>=100) |
+| Navi Mumbai | Late night | 71 | 85.92 | < 100 orders |
+| South Mumbai | Morning | 125 | 88.80 | OK (>=100) |
+| South Mumbai | Afternoon | 174 | 94.83 | OK (>=100) |
+| South Mumbai | Evening | 260 | 91.92 | OK (>=100) |
+| South Mumbai | Late night | 56 | 91.07 | < 100 orders |
+| Thane-Mulund | Morning | 110 | 80.00 | OK (>=100) |
+| Thane-Mulund | Afternoon | 111 | 82.88 | OK (>=100) |
+| Thane-Mulund | Evening | 177 | 85.31 | OK (>=100) |
+| Thane-Mulund | Late night | 49 | 10.20 | < 100 orders |
+| Whitefield-Marathahalli | Morning | 151 | 23.84 | OK (>=100) |
+| Whitefield-Marathahalli | Afternoon | 174 | 79.31 | OK (>=100) |
+| Whitefield-Marathahalli | Evening | 247 | 80.97 | OK (>=100) |
+| Whitefield-Marathahalli | Late night | 74 | 81.08 | < 100 orders |
+
+- *Ops Director Conclusion:* Most cluster–day-part cells perform well (80%+ compliance), whereas severe compliance breakdowns are concentrated in specific cells such as Andheri-Bandra West Evening (9.18%), Whitefield-Marathahalli Morning (23.84%), Koramangala-HSR Afternoon (59.81%), and small-volume Thane-Mulund Late night (10.20% across 49 orders).
+
+### Sheet 4: Where the late orders come from
+- *Chart Type:* Pie chart
+- *Query / Data Source:* C9 and C9b
+- *Fields & Roles:*
+  - Segments: Bottleneck cells + All other cells — Dimension (Pie segments)
+  - late_orders — Measure (Segment size)
+  - Share of all late orders (%) — Measure (Segment label)
+- *Data Table:*
+
+| segment | late_orders | share_of_all_late_orders_pct |
+| --- | --- | --- |
+| Andheri-Bandra West — Evening | 267 | 23.1 |
+| Whitefield-Marathahalli — Morning | 115 | 10.0 |
+| Koramangala-HSR — Afternoon | 86 | 7.4 |
+| All other cells | 687 | 59.5 |
+| Total late orders (C9b) | 1155 | 100.0 |
+
+- *Ops Director Conclusion:* While the three top bottleneck cells account for 40.5% (468 of 1,155) of all late orders—led by Andheri-Bandra West Evening at 23.1%—nearly three-fifths (59.5%) of late orders occur across all remaining cells.
+
+
+## D3 — Prioritised fixes
+
+*Baseline (B) Derivation:* Total orders = 4,947 (3,792 compliant, 1,155 late). The three bottleneck cells account for 659 orders (294 + 151 + 214) and 191 compliant orders (27 + 36 + 128). Outside the three bottleneck patterns, there are 4,288 orders and 3,601 compliant orders (4,288 - 687 late), giving B = (3,601 / 4,288) × 100 = 83.98%.
+
+| priority | target cell | concrete action | target and expected gain | evidence | effort | side-effect or risk | how success will be verified |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | Andheri-Bandra West (Evening) | Increase evening picker headcount and assign dedicated pickers per aisle inside the dark store during evening hours. | Target: 83.98% compliance. Expected gain: 294 × (83.98 - 9.18) ÷ 100 = 219.91 → *220* late orders recovered over 8 weeks. | Slow stage is *picking* (7.59 min vs 3.86 min overall, +3.73 min excess; ride is 5.45 min), affecting all categories (6.5%–13.9% late share; 9.18% cell compliance, 267 late orders). | High | Adding evening pickers raises store labour cost and may cause brief congestion near packing stations if staging space is tight. | Re-run Part B Task 5 & Task 7 (analysis.py / SQL cell & stage breakdown) and watch Andheri-Bandra West (Evening) compliance rise above 9.18% toward 83.98% and average pick time drop below 7.59 min. |
+| 2 | Whitefield-Marathahalli (Morning) | Expand morning rider shift coverage and deploy standby riders in Whitefield-Marathahalli during morning peak hours. | Target: 83.98% compliance. Expected gain: 151 × (83.98 - 23.84) ÷ 100 = 90.81 → *91* late orders recovered over 8 weeks. | Slow stage is *riding* (8.32 min vs 5.40 min overall, +2.92 min excess; pick is 3.58 min), affecting all categories (23.84% cell compliance, 115 late orders). | Medium | Extra morning rider supply or idle waiting time can increase per-order delivery cost if morning demand fluctuates. | Re-run Part B Task 5 & Task 7 (analysis.py / SQL cell & stage breakdown) and watch Whitefield-Marathahalli (Morning) compliance rise above 23.84% toward 83.98% and average ride time drop from 8.32 min. |
+| 3 | Koramangala-HSR (Afternoon) | Reorganise store picking for *Fresh Produce* in the afternoon by pre-staging/pre-weighing fast-moving produce items and assigning a dedicated produce picker. | Target: 83.98% compliance. Expected gain: 214 × (83.98 - 59.81) ÷ 100 = 51.72 → *52* late orders recovered over 8 weeks. | Slow stage is *picking* (4.83 min vs 3.86 min overall, +0.97 min excess; ride is 5.16 min), specifically category-driven by *Fresh Produce* (8.45% compliance across 71 Fresh Produce orders; 59.81% cell compliance, 86 late orders). | Low | Pre-staging Fresh Produce too early can cause minor shrink/spoilage if afternoon demand is lighter than expected. | Re-run Part B Task 5, Task 7, and query D1-H2 (queries.sql / analysis.py) and watch Koramangala-HSR (Afternoon) compliance rise from 59.81% toward 83.98% and Fresh Produce compliance improve from 8.45%. |
